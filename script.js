@@ -16,11 +16,17 @@
     var mobileNav = document.getElementById('mobileNav');
     var mobileLinks = document.querySelectorAll('.mobile-link');
 
-    menuBtn.addEventListener('click', function() { mobileNav.classList.add('open'); });
-    closeMenu.addEventListener('click', function() { mobileNav.classList.remove('open'); });
-    mobileLinks.forEach(function(link) {
-      link.addEventListener('click', function() { mobileNav.classList.remove('open'); });
-    });
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', function() { mobileNav.classList.add('open'); });
+    }
+    if (closeMenu && mobileNav) {
+      closeMenu.addEventListener('click', function() { mobileNav.classList.remove('open'); });
+    }
+    if (mobileLinks && mobileNav) {
+      mobileLinks.forEach(function(link) {
+        link.addEventListener('click', function() { mobileNav.classList.remove('open'); });
+      });
+    }
 
     /* ---- SKILLS DATA ---- */
     var skills = [
@@ -34,16 +40,18 @@
     ];
 
     var skillsGrid = document.getElementById('skillsGrid');
-    skills.forEach(function(skill, i) {
-      var card = document.createElement('div');
-      card.className = 'skill-card reveal';
-      card.style.transitionDelay = (i * 0.07) + 's';
-      card.innerHTML =
-        '<div class="skill-icon"><i class="' + skill.icon + '"></i></div>' +
-        '<h4>' + skill.name + '</h4>' +
-        '<div class="skill-level"><div class="skill-level-bar" data-width="' + skill.level + '"></div></div>';
-      skillsGrid.appendChild(card);
-    });
+    if (skillsGrid) {
+      skills.forEach(function(skill, i) {
+        var card = document.createElement('div');
+        card.className = 'skill-card reveal';
+        card.style.transitionDelay = (i * 0.07) + 's';
+        card.innerHTML =
+          '<div class="skill-icon"><i class="' + skill.icon + '"></i></div>' +
+          '<h4>' + skill.name + '</h4>' +
+          '<div class="skill-level"><div class="skill-level-bar" data-width="' + skill.level + '"></div></div>';
+        skillsGrid.appendChild(card);
+      });
+    }
 
     /* ---- SERVICES DATA ---- */
     var services = [
@@ -66,17 +74,19 @@
     ];
 
     var servicesGrid = document.getElementById('servicesGrid');
-    services.forEach(function(s, i) {
-      var card = document.createElement('div');
-      card.className = 'service-card reveal';
-      card.style.transitionDelay = (i * 0.08) + 's';
-      var num = String(i + 1).padStart(2, '0');
-      card.innerHTML =
-        '<div class="service-num">// ' + num + '</div>' +
-        '<h3>' + s.title + '</h3>' +
-        '<p>' + s.desc + '</p>';
-      servicesGrid.appendChild(card);
-    });
+    if (servicesGrid) {
+      services.forEach(function(s, i) {
+        var card = document.createElement('div');
+        card.className = 'service-card reveal';
+        card.style.transitionDelay = (i * 0.08) + 's';
+        var num = String(i + 1).padStart(2, '0');
+        card.innerHTML =
+          '<div class="service-num">// ' + num + '</div>' +
+          '<h3>' + s.title + '</h3>' +
+          '<p>' + s.desc + '</p>';
+        servicesGrid.appendChild(card);
+      });
+    }
 
     /* ---- PROJECTS DATA ---- */
     var projects = [
@@ -101,24 +111,26 @@
     ];
 
     var projectsGrid = document.getElementById('projectsGrid');
-    projects.forEach(function(p, i) {
-      var card = document.createElement('div');
-      card.className = 'project-card reveal';
-      card.style.transitionDelay = (i * 0.1) + 's';
+    if (projectsGrid) {
+      projects.forEach(function(p, i) {
+        var card = document.createElement('div');
+        card.className = 'project-card reveal';
+        card.style.transitionDelay = (i * 0.1) + 's';
 
-      var tagsHTML = p.tags.map(function(t) {
-        return '<span class="project-tag">' + t + '</span>';
-      }).join('');
+        var tagsHTML = p.tags.map(function(t) {
+          return '<span class="project-tag">' + t + '</span>';
+        }).join('');
 
-      card.innerHTML =
-        '<div class="project-preview"><canvas id="pCanvas' + i + '"></canvas></div>' +
-        '<div class="project-body">' +
-          '<h3>' + p.title + '</h3>' +
-          '<p>' + p.desc + '</p>' +
-          '<div class="project-tags">' + tagsHTML + '</div>' +
-        '</div>';
-      projectsGrid.appendChild(card);
-    });
+        card.innerHTML =
+          '<div class="project-preview"><canvas id="pCanvas' + i + '"></canvas></div>' +
+          '<div class="project-body">' +
+            '<h3>' + p.title + '</h3>' +
+            '<p>' + p.desc + '</p>' +
+            '<div class="project-tags">' + tagsHTML + '</div>' +
+          '</div>';
+        projectsGrid.appendChild(card);
+      });
+    }
 
     /* ---- PROJECT CANVAS PATTERNS ---- */
     function drawProjectPattern(canvasId, colors, patternType) {
@@ -209,16 +221,18 @@
     var contactForm = document.getElementById('contactForm');
     var formSuccess = document.getElementById('formSuccess');
 
-    contactForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      contactForm.style.display = 'none';
-      formSuccess.style.display = 'block';
-      setTimeout(function() {
-        contactForm.style.display = 'flex';
-        formSuccess.style.display = 'none';
-        contactForm.reset();
-      }, 4000);
-    });
+    if (contactForm && formSuccess) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        contactForm.style.display = 'none';
+        formSuccess.style.display = 'block';
+        setTimeout(function() {
+          contactForm.style.display = 'flex';
+          formSuccess.style.display = 'none';
+          contactForm.reset();
+        }, 4000);
+      });
+    }
 
     /* ---- SCROLL REVEAL ---- */
     function revealOnScroll() {

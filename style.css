@@ -109,19 +109,19 @@
       font-family: var(--font-mono); font-size: 0.78rem;
       padding: 6px 16px; border-radius: 999px;
       margin-bottom: 24px;
-      animation: fadeUp 0.8s ease both;
+      animation: fadeUp 1.2s ease both;
     }
     .hero-tag .dot {
       width: 7px; height: 7px; border-radius: 50%;
       background: var(--accent);
-      animation: pulse 2s infinite;
+      animation: pulse 3s infinite;
     }
 
     .hero h1 {
       font-size: clamp(2.2rem, 5.5vw, 3.6rem);
       font-weight: 700; letter-spacing: -1.5px;
       line-height: 1.15; margin-bottom: 20px;
-      animation: fadeUp 0.8s 0.15s ease both;
+      animation: fadeUp 1.2s 0.2s ease both;
     }
     .hero h1 .highlight {
       background: linear-gradient(135deg, var(--accent), #F0A040);
@@ -132,12 +132,12 @@
     .hero p {
       font-size: 1.05rem; color: var(--text-secondary);
       max-width: 520px; margin: 0 auto 36px;
-      animation: fadeUp 0.8s 0.3s ease both;
+      animation: fadeUp 1.2s 0.4s ease both;
     }
 
     .hero-buttons {
       display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
-      animation: fadeUp 0.8s 0.45s ease both;
+      animation: fadeUp 1.2s 0.6s ease both;
     }
 
     .btn {
@@ -259,7 +259,7 @@
     .skill-level-bar {
       height: 100%; border-radius: 2px;
       background: linear-gradient(90deg, var(--accent), #F0A040);
-      width: 0; transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 0; transition: width 2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     /* ---- SERVICES ---- */
@@ -422,9 +422,18 @@
 
     .reveal {
       opacity: 0; transform: translateY(30px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transition: opacity 1s ease, transform 1s ease;
     }
     .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
 
     /* ---- RESPONSIVE ---- */
     @media (max-width: 768px) {
